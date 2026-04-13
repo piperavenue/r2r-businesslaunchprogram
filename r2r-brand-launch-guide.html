@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raw to Refined — Brand Launch Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:  #0d0d0d;
+  --off:    #111111;
+  --mid:    #171717;
+  --panel:  #1c1c1c;
+  --card:   #191919;
+  --line:   rgba(255,255,255,0.07);
+  --line2:  rgba(255,255,255,0.04);
+  --steel:  #8a9099;
+  --light:  #cdd0d4;
+  --white:  #f2f2f0;
+  --orange: #e55c1a;
+  --od:     #c04912;
+  --green:  #2a9d5c;
+  --green-bg: rgba(42,157,92,0.08);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);color:var(--white);
+  font-family:'Manrope',sans-serif;font-weight:300;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(13,13,13,0.97);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+  padding:0 48px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--white);text-decoration:none}
+.logo em{font-style:normal;color:var(--orange)}
+.nav-tag{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel)}
+
+/* ── HERO HEADER ── */
+.page-header{
+  padding:80px 48px 72px;
+  border-bottom:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.page-header::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--line2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 100% 100% at 0% 50%,black 20%,transparent 70%);
+  pointer-events:none;
+}
+.ph-inner{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+.ph-tag{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--orange);display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.ph-tag::before{content:'';width:20px;height:1px;background:var(--orange)}
+.ph-h1{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(40px,6vw,80px);
+  font-weight:700;text-transform:uppercase;
+  line-height:0.92;letter-spacing:-0.02em;margin-bottom:28px;
+}
+.ph-h1 em{font-style:normal;color:var(--orange);display:block}
+.ph-sub{font-size:17px;line-height:1.8;color:var(--steel);max-width:580px;margin-bottom:40px}
+.ph-sub strong{color:var(--white);font-weight:400}
+
+/* Progress bar */
+.progress-wrap{margin-top:8px}
+.progress-label{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--steel);margin-bottom:10px;
+}
+.progress-label span{color:var(--orange);font-family:'Oswald',sans-serif;font-size:14px}
+.progress-track{
+  height:3px;background:var(--line);border-radius:2px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:var(--orange);border-radius:2px;
+  width:0%;transition:width 0.4s ease;
+}
+
+/* ── LAYOUT ── */
+.page-body{max-width:1040px;margin:0 auto;padding:0 48px 120px}
+
+/* ── TABLE OF CONTENTS ── */
+.toc{
+  margin:56px 0;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+}
+.toc-item{
+  background:var(--card);padding:20px 24px;
+  display:flex;align-items:center;gap:14px;
+  text-decoration:none;transition:background 0.2s;
+  border-left:2px solid transparent;
+}
+.toc-item:hover{background:var(--panel);border-left-color:var(--orange)}
+.toc-num{
+  font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;
+  color:rgba(229,92,26,0.25);line-height:1;flex-shrink:0;
+  transition:color 0.2s;
+}
+.toc-item:hover .toc-num{color:var(--orange)}
+.toc-txt{}
+.toc-title{font-family:'Oswald',sans-serif;font-size:13px;
+  letter-spacing:0.08em;text-transform:uppercase;color:var(--light);
+  display:block;line-height:1.2;margin-bottom:3px}
+.toc-sub{font-size:11px;color:var(--steel)}
+
+/* ── SECTION BLOCKS ── */
+.guide-section{margin-bottom:4px}
+
+.section-header{
+  background:var(--off);border:1px solid var(--line);
+  padding:28px 32px;display:flex;align-items:center;
+  gap:20px;cursor:pointer;transition:background 0.2s;
+  user-select:none;
+}
+.section-header:hover{background:var(--mid)}
+.section-header.open{background:var(--mid);border-bottom-color:transparent}
+
+.sh-num{
+  font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;
+  color:rgba(229,92,26,0.2);line-height:1;flex-shrink:0;
+  min-width:44px;transition:color 0.3s;
+}
+.section-header.open .sh-num,.section-header:hover .sh-num{color:var(--orange)}
+.sh-text{flex:1}
+.sh-title{
+  font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;color:var(--white);
+  display:block;line-height:1.1;margin-bottom:4px;
+}
+.sh-desc{font-size:12px;color:var(--steel);letter-spacing:0.04em}
+.sh-meta{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.sh-count{
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.1em;
+  color:var(--steel);
+}
+.sh-count .done{color:var(--orange)}
+.sh-arrow{
+  width:28px;height:28px;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:var(--steel);
+  transition:transform 0.3s,border-color 0.2s,color 0.2s;
+}
+.section-header.open .sh-arrow{transform:rotate(180deg);border-color:var(--orange);color:var(--orange)}
+
+.section-body{
+  display:none;background:var(--card);
+  border:1px solid var(--line);border-top:none;
+  padding:40px 32px;
+}
+.section-body.open{display:block}
+
+/* ── CONTENT WITHIN SECTIONS ── */
+.section-intro{
+  font-size:15px;line-height:1.85;color:var(--steel);
+  max-width:700px;margin-bottom:36px;padding-bottom:32px;
+  border-bottom:1px solid var(--line);
+}
+.section-intro strong{color:var(--white);font-weight:400}
+
+/* Checklist items */
+.checklist{display:flex;flex-direction:column;gap:0}
+
+.check-group{margin-bottom:32px}
+.check-group:last-child{margin-bottom:0}
+
+.cg-label{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--steel);
+  padding:0 0 14px;margin-bottom:2px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;
+}
+.cg-label::before{content:'';width:16px;height:1px;background:var(--orange);opacity:0.5}
+
+.check-item{
+  display:grid;
+  grid-template-columns:20px 1fr;
+  gap:16px;align-items:start;
+  padding:16px 0;
+  border-bottom:1px solid var(--line2);
+  cursor:pointer;
+  transition:background 0.15s;
+}
+.check-item:last-child{border-bottom:none}
+.check-item:hover{background:rgba(255,255,255,0.02);margin:0 -8px;padding:16px 8px}
+
+.check-box{
+  width:18px;height:18px;border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+  transition:border-color 0.2s,background 0.2s;
+}
+.check-item.checked .check-box{
+  border-color:var(--green);
+  background:var(--green-bg);
+}
+.check-tick{font-size:10px;color:var(--green);opacity:0;transition:opacity 0.2s}
+.check-item.checked .check-tick{opacity:1}
+.check-item.checked .check-main{color:var(--steel);text-decoration:line-through;text-decoration-color:rgba(255,255,255,0.15)}
+
+.check-content{}
+.check-main{font-size:14px;color:var(--light);line-height:1.4;display:block;margin-bottom:4px;transition:color 0.2s}
+.check-detail{font-size:12px;color:var(--steel);line-height:1.5}
+.check-detail a{color:var(--orange);text-decoration:none}
+.check-detail a:hover{text-decoration:underline}
+
+/* Price badge */
+.price-tag{
+  display:inline-block;margin-top:6px;
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.1em;
+  border:1px solid rgba(229,92,26,0.3);color:var(--orange);
+  padding:3px 10px;
+}
+
+/* Info boxes */
+.info-box{
+  background:rgba(229,92,26,0.05);border-left:2px solid var(--orange);
+  padding:20px 24px;margin:28px 0;font-size:14px;
+  line-height:1.75;color:var(--light);
+}
+.info-box strong{color:var(--white);font-weight:500;display:block;margin-bottom:6px}
+
+/* Two column content */
+.content-2col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}
+
+/* Template card */
+.template-card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:24px;transition:border-color 0.2s;
+}
+.template-card:hover{border-color:rgba(229,92,26,0.3)}
+.tc-icon{font-size:24px;margin-bottom:12px}
+.tc-title{
+  font-family:'Oswald',sans-serif;font-size:14px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--white);margin-bottom:8px;
+}
+.tc-body{font-size:13px;color:var(--steel);line-height:1.6}
+
+/* Pricing table */
+.pricing-table{margin:28px 0;border:1px solid var(--line);overflow:hidden}
+.pt-header{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  background:var(--mid);padding:14px 20px;
+  font-family:'Oswald',sans-serif;font-size:11px;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--steel);
+  border-bottom:1px solid var(--line);
+  gap:16px;
+}
+.pt-row{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  padding:16px 20px;border-bottom:1px solid var(--line2);
+  font-size:13px;align-items:start;gap:16px;
+  transition:background 0.2s;
+}
+.pt-row:last-child{border-bottom:none}
+.pt-row:hover{background:rgba(255,255,255,0.02)}
+.pt-item-name{color:var(--light);line-height:1.4}
+.pt-item-sub{display:block;font-size:11px;color:var(--steel);margin-top:2px}
+.pt-price{color:var(--orange);font-family:'Oswald',sans-serif;font-size:14px;font-weight:500}
+.pt-note{color:var(--steel);font-size:12px}
+.pt-highlight{background:rgba(229,92,26,0.04)}
+
+/* Workflow diagram */
+.workflow{display:flex;gap:0;margin:28px 0;overflow-x:auto}
+.wf-step{
+  flex:1;min-width:140px;padding:24px 20px;
+  background:var(--panel);border:1px solid var(--line);
+  border-right:none;position:relative;text-align:center;
+  transition:background 0.2s;
+}
+.wf-step:last-child{border-right:1px solid var(--line)}
+.wf-step:hover{background:#202020}
+.wf-step::after{
+  content:'→';
+  position:absolute;top:50%;right:-10px;
+  transform:translateY(-50%);
+  font-size:14px;color:var(--orange);z-index:1;
+  background:var(--panel);padding:2px 0;
+}
+.wf-step:last-child::after{display:none}
+.wf-n{
+  font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;
+  color:rgba(229,92,26,0.2);line-height:1;margin-bottom:10px;
+}
+.wf-title{
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;color:var(--white);
+  margin-bottom:8px;
+}
+.wf-body{font-size:11px;color:var(--steel);line-height:1.6}
+
+/* Tone template */
+.tone-block{
+  background:var(--panel);border:1px solid var(--line);
+  padding:28px;margin:20px 0;
+}
+.tb-label{
+  font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:16px;
+  display:block;
+}
+.tb-q{font-size:14px;color:var(--light);font-weight:500;margin-bottom:10px}
+.tb-hint{font-size:12px;color:var(--steel);line-height:1.6;font-style:italic}
+.tb-example{
+  margin-top:12px;padding:12px 16px;
+  background:rgba(255,255,255,0.03);border-left:1px solid rgba(229,92,26,0.3);
+  font-size:12px;color:var(--steel);line-height:1.6;
+}
+.tb-example strong{color:var(--orange);font-weight:400}
+
+/* Capability statement template */
+.cap-template{
+  background:var(--panel);border:1px solid var(--line);
+  padding:32px;margin:20px 0;
+}
+.ct-section{
+  padding:16px 0;border-bottom:1px solid var(--line2);
+}
+.ct-section:last-child{border-bottom:none}
+.ct-name{
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:6px;
+}
+.ct-guide{font-size:13px;color:var(--steel);line-height:1.6}
+.ct-example{
+  margin-top:10px;font-size:12px;color:rgba(255,255,255,0.4);
+  font-style:italic;line-height:1.5;
+}
+
+/* ── SCROLL REVEAL ── */
+.r{opacity:0;transform:translateY(16px);transition:opacity 0.6s ease,transform 0.6s ease}
+.r.show{opacity:1;transform:translateY(0)}
+
+/* ── MOBILE ── */
+@media(max-width:800px){
+  nav{padding:0 20px}
+  .page-header,.page-body{padding-left:20px;padding-right:20px}
+  .toc{grid-template-columns:1fr 1fr}
+  .section-header{padding:20px}
+  .section-body{padding:24px 20px}
+  .pt-header,.pt-row{grid-template-columns:1fr 1fr;font-size:12px}
+  .pt-header span:nth-child(3),.pt-row span:nth-child(3),
+  .pt-header span:nth-child(4),.pt-row span:nth-child(4){display:none}
+  .content-2col{grid-template-columns:1fr}
+  .workflow{flex-direction:column}
+  .wf-step{border-right:1px solid var(--line);border-bottom:none}
+  .wf-step::after{content:'↓';right:auto;top:auto;bottom:-10px;left:50%;transform:translateX(-50%)}
+  .wf-step:last-child{border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Raw<em>To</em>Refined</a>
+  <span class="nav-tag">Brand Launch Guide</span>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="ph-tag">Oliver's Playbook</div>
+    <h1 class="ph-h1">Brand Launch<br><em>Guide.</em></h1>
+    <p class="ph-sub">Everything you need to take Raw to Refined from idea to operating business. <strong>Work through each section in order.</strong> Tick items off as you go — your progress is saved in the browser.</p>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Overall Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <!-- TOC -->
+  <div class="toc r">
+    <a href="#s1" class="toc-item"><div class="toc-num">01</div><div class="toc-txt"><span class="toc-title">Business Setup</span><span class="toc-sub">ABN, structure, banking</span></div></a>
+    <a href="#s2" class="toc-item"><div class="toc-num">02</div><div class="toc-txt"><span class="toc-title">Brand Identity</span><span class="toc-sub">Name, domain, visual toolkit</span></div></a>
+    <a href="#s3" class="toc-item"><div class="toc-num">03</div><div class="toc-txt"><span class="toc-title">Brand Tone</span><span class="toc-sub">Voice, culture, messaging</span></div></a>
+    <a href="#s4" class="toc-item"><div class="toc-num">04</div><div class="toc-txt"><span class="toc-title">Service Offerings</span><span class="toc-sub">Packages, pricing, positioning</span></div></a>
+    <a href="#s5" class="toc-item"><div class="toc-num">05</div><div class="toc-txt"><span class="toc-title">Capability Statement</span><span class="toc-sub">Template &amp; structure guide</span></div></a>
+    <a href="#s6" class="toc-item"><div class="toc-num">06</div><div class="toc-txt"><span class="toc-title">Canva Setup</span><span class="toc-sub">Templates &amp; brand kit</span></div></a>
+    <a href="#s7" class="toc-item"><div class="toc-num">07</div><div class="toc-txt"><span class="toc-title">Workflow</span><span class="toc-sub">Client journey, delivery process</span></div></a>
+    <a href="#s8" class="toc-item"><div class="toc-num">08</div><div class="toc-txt"><span class="toc-title">Tools &amp; Tech</span><span class="toc-sub">CRM, invoicing, scheduling</span></div></a>
+    <a href="#s9" class="toc-item"><div class="toc-num">09</div><div class="toc-txt"><span class="toc-title">Launch Checklist</span><span class="toc-sub">Go-live final check</span></div></a>
+  </div>
+
+  <!-- ─────────────── SECTION 01 ─────────────── -->
+  <div class="guide-section r" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">01</div>
+      <div class="sh-text">
+        <span class="sh-title">Business Setup</span>
+        <span class="sh-desc">Legal structure, ABN, insurance, banking</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s1">0</span>/10</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">Get the legal and financial foundation right first. Most of this takes less than a day and the ABN is free. <strong>Don't skip insurance — a single commercial shoot without it is a liability risk.</strong></p>
+
+      <div class="info-box">
+        <strong>Sole Trader vs Company</strong>
+        For a photography business at launch, a sole trader structure is simpler and cheaper. You can always move to a Pty Ltd later as revenue grows. Sole trader setup costs nothing beyond the ABN. A company costs ~$597 ASIC registration fee plus accountant time.
+      </div>
+
+      <div class="checklist">
+        <div class="check-group">
+          <div class="cg-label">Legal &amp; Registration</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Register your ABN (Australian Business Number)</span>
+              <span class="check-detail">Free. Takes 10 minutes at <a href="https://abr.gov.au" target="_blank">abr.gov.au</a>. You'll need your TFN. Choose sole trader to start. ABN is active within 24–48 hours.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Register your business name (if different from your own name)</span>
+              <span class="check-detail">"Raw to Refined" must be registered via ASIC. Check availability first at <a href="https://asic.gov.au" target="_blank">asic.gov.au</a>.<br><span class="price-tag">~$39/yr or $92/3yr — ASIC</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Check GST registration threshold</span>
+              <span class="check-detail">Register for GST if you expect to earn over $75,000/year. Under that, it's optional but can look more professional. Free via ATO. Consider a bookkeeper conversation early.<br><span class="price-tag">Free — ATO online</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Set up a separate business bank account</span>
+              <span class="check-detail">Keep business and personal money completely separate from day one. Makes tax time clean and looks professional on invoices. Commbank, NAB, ANZ, or neo-banks like Up/Zeller all work well.<br><span class="price-tag">$0–$15/month depending on bank</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-group">
+          <div class="cg-label">Insurance</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Public Liability Insurance — minimum $10M cover</span>
+              <span class="check-detail">Non-negotiable before your first commercial shoot. Covers injury, property damage on-site. Commercial clients will ask for a certificate of currency.<br><span class="price-tag">~$400–$700/year — AAMI, BizCover, Aon</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Professional Indemnity Insurance</span>
+              <span class="check-detail">Covers claims arising from professional advice or errors. Important once you're writing brand guides and capability statements — that's consultancy territory.<br><span class="price-tag">~$500–$900/year — BizCover, AAMI</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Equipment / Gear Insurance</span>
+              <span class="check-detail">Cameras, lenses, lighting on commercial jobs. Check if your home contents policy covers it — most don't cover commercial use. Photography-specific policies available through Fotoman, NIKON Precision.<br><span class="price-tag">~$300–$800/year depending on gear value</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-group">
+          <div class="cg-label">Financial Setup</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Set up accounting software</span>
+              <span class="check-detail">Xero or MYOB for full invoicing + BAS capability. Wave is free but basic. Xero is the industry standard for small trade/creative businesses in Australia.<br><span class="price-tag">Xero: ~$35/month | Wave: Free</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Set aside a tax reserve from day one</span>
+              <span class="check-detail">Sole trader income tax is not withheld automatically. Set aside 25–30% of every payment into a separate savings account for tax. Talk to an accountant about PAYG instalments.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s1">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Draft your basic service contract / booking terms</span>
+              <span class="check-detail">You need a written agreement covering: deposit requirement, cancellation policy, usage rights (you own the images unless otherwise agreed), revision limits, payment terms. A simple 1-page document is fine to start.<br><span class="price-tag">DIY free | Lawyer review ~$200–$400 one-off</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 02 ─────────────── -->
+  <div class="guide-section r" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">02</div>
+      <div class="sh-text">
+        <span class="sh-title">Brand Identity Setup</span>
+        <span class="sh-desc">Name, domain, logo, visual system</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s2">0</span>/9</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">Your brand identity is the visual expression of your positioning. <strong>Consistency matters more than perfection at launch.</strong> Pick a direction and hold it — same fonts, same colours, same energy across every touchpoint.</p>
+
+      <div class="checklist">
+        <div class="check-group">
+          <div class="cg-label">Domain &amp; Online Presence</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Purchase your domain name</span>
+              <span class="check-detail">Go for <strong>rawtorefinedbrand.com.au</strong> (.com.au requires ABN — use it, it signals Australian business). Also grab the .com if available. Register through Crazy Domains, VentraIP, or Cloudflare (cheapest for renewals).<br><span class="price-tag">.com.au ~$20–$30/yr | .com ~$15–$25/yr</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Set up a professional email address</span>
+              <span class="check-detail">oliver@rawtorefinedbrand.com.au — not a Gmail. Google Workspace (formerly G Suite) gives you Gmail with your own domain + Drive/Docs for one monthly fee.<br><span class="price-tag">Google Workspace: ~$9–$14/month/user</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Secure social media handles</span>
+              <span class="check-detail">Claim @rawtorefinedbrand (or your handle) on Instagram, Facebook, and LinkedIn now — even if you're not using them yet. Consistency across platforms matters. Check availability at Namechk.com.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-group">
+          <div class="cg-label">Logo &amp; Visual Identity</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Commission or design your logo</span>
+              <span class="check-detail">You need: primary logo, secondary mark, and icon/favicon version. The Raw to Refined aesthetic suits a strong wordmark (Oswald-style) with minimal treatment. Canva has decent logo tools or use a local designer.<br><span class="price-tag">DIY via Canva: ~$20/month | Freelance designer: $300–$900 | Studio: $1,500+</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Define your core colour palette</span>
+              <span class="check-detail">Based on the landing page: Near-black (#0d0d0d), Steel grey (#8a9099), Off-white (#f2f2f0), Orange accent (#e55c1a). Document the exact hex codes and save them as your brand palette. Limit to 4 colours max.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Lock in your typography pair</span>
+              <span class="check-detail">From the landing page: Oswald (headings/labels) + Manrope (body). Both are free Google Fonts. Document the weights and sizing scale. This font pair is trade-confident without being aggressive.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Export logo in all required formats</span>
+              <span class="check-detail">You need: SVG (scalable), PNG transparent background (for docs/overlays), PNG white version (for dark backgrounds), PNG black version (for light backgrounds). Store in a shared drive folder.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-group">
+          <div class="cg-label">Website</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Build or deploy your landing page</span>
+              <span class="check-detail">The landing page built in this project is your starting point. Host it on Netlify (free tier is excellent) or Webflow. For ongoing updates without code, Webflow gives most control at a reasonable cost.<br><span class="price-tag">Netlify free | Webflow: ~$23–$39/month | Squarespace: ~$25/month</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s2">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Set up Google Business Profile</span>
+              <span class="check-detail">Free. Critical for local search. Add your business name, location (Brisbane QLD), service description, website, and contact. Ask your first few clients to leave a Google review here.<br><span class="price-tag">Free</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 03 ─────────────── -->
+  <div class="guide-section r" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">03</div>
+      <div class="sh-text">
+        <span class="sh-title">Brand Tone &amp; Identity Guide</span>
+        <span class="sh-desc">Voice, values, messaging framework</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s3">0</span>/5</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">Brand tone is how your business sounds and feels across every touchpoint — your website, your emails, your capability statement, your Instagram captions. <strong>Answer these questions and you have your brand tone guide.</strong> Save the answers in a Google Doc and paste them into your Canva brand kit.</p>
+
+      <div class="checklist">
+        <div class="check-group">
+          <div class="cg-label">Brand Tone Template — Answer Each Question</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s3">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Complete the Brand Personality Exercise</span>
+              <span class="check-detail">Work through the template below. Copy it into a doc and fill in your answers.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s3">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Define your 3 brand positioning words</span>
+              <span class="check-detail">These go on everything and guide every creative decision. Example for Raw to Refined: <strong>Bold. Honest. Credible.</strong> — Choose yours and hold them to everything you produce.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s3">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Write your "we are / we are not" list</span>
+              <span class="check-detail">Defines the guardrails. E.g., We are: direct, real, trade-industry fluent. We are not: corporate, jargon-heavy, generic. This prevents brand drift as you produce more content.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s3">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Write your one-sentence positioning statement</span>
+              <span class="check-detail">Formula: [Business name] helps [who] do [what] so they can [outcome]. Example: "Raw to Refined helps trade businesses build a professional identity so they win the work their quality deserves."</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s3">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Save your Brand Tone Guide as a shareable PDF</span>
+              <span class="check-detail">You'll reference this when writing any copy — website, social, emails, proposals. Keep it short: 1–2 pages is ideal. Save to your shared brand assets folder.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tone template cards -->
+      <div style="margin-top:28px">
+        <div class="tone-block">
+          <span class="tb-label">Brand Tone Template</span>
+          <div class="tb-q">1. If your brand was a person, how would you describe them in 3 words?</div>
+          <div class="tb-hint">Think about what a client says to a friend after meeting you. Is it "really sharp, professional but not a suit", or "no-nonsense, knew exactly what I needed"?</div>
+          <div class="tb-example"><strong>Raw to Refined example:</strong> Direct. Credible. Grounded.</div>
+        </div>
+        <div class="tone-block">
+          <span class="tb-label">Brand Tone Template</span>
+          <div class="tb-q">2. What problem do you solve that nobody else frames the same way?</div>
+          <div class="tb-hint">Not "we take photos." The real answer: "We close the gap between how good a business is and how good it looks — so they win work that reflects their actual quality."</div>
+          <div class="tb-example"><strong>Raw to Refined example:</strong> "Trade businesses are losing work to less-skilled competitors who simply look more professional. We fix that."</div>
+        </div>
+        <div class="tone-block">
+          <span class="tb-label">Brand Tone Template</span>
+          <div class="tb-q">3. What words do you never want associated with your business?</div>
+          <div class="tb-hint">This is your guardrail. It stops your content from drifting into generic territory.</div>
+          <div class="tb-example"><strong>Raw to Refined example:</strong> Cheap. Generic. Amateur. Pushy. Corporate.</div>
+        </div>
+        <div class="tone-block">
+          <span class="tb-label">Brand Tone Template</span>
+          <div class="tb-q">4. Describe your ideal client's frustration in their own words.</div>
+          <div class="tb-hint">The closer you can mirror your client's internal monologue, the more they feel like you understand them — and the more likely they book.</div>
+          <div class="tb-example"><strong>Raw to Refined example:</strong> "We do great work but nobody knows about us. We keep losing jobs to businesses that aren't as good as us — they just look better on paper."</div>
+        </div>
+        <div class="tone-block">
+          <span class="tb-label">Brand Tone Template</span>
+          <div class="tb-q">5. Write one sentence about why Oliver is the right person for this.</div>
+          <div class="tb-hint">The personal story is your biggest differentiator. Trade background + camera = no other photographer understands the culture the same way.</div>
+          <div class="tb-example"><strong>Example:</strong> "Oliver came from the trade industry — he's not a studio photographer who shows up in clean shoes. He understands the work, the people, and exactly what professional looks like in this space."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 04 ─────────────── -->
+  <div class="guide-section r" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">04</div>
+      <div class="sh-text">
+        <span class="sh-title">Service Offerings &amp; Pricing</span>
+        <span class="sh-desc">Package structure, market pricing, positioning</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s4">0</span>/6</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">Price based on value, not time. <strong>Tradies understand packages — they quote jobs, not hourly rates.</strong> The pricing below is based on Australian commercial photography and brand identity market averages for 2024–25. Start at the lower end while building a portfolio and increase as demand grows.</p>
+
+      <div class="pricing-table">
+        <div class="pt-header">
+          <span>Package</span>
+          <span>Market Range (AUD)</span>
+          <span>Recommended Start</span>
+          <span>Notes</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">The Impression<span class="pt-item-sub">Half-day, 5 headshots, brand tone guide, 30 images</span></span>
+          <span class="pt-price">$800–$1,800</span>
+          <span class="pt-price">$990–$1,200</span>
+          <span class="pt-note">Entry package. Use first 3–4 for portfolio at a discount rate.</span>
+        </div>
+        <div class="pt-row pt-highlight">
+          <span class="pt-item-name">The Authority<span class="pt-item-sub">Full day, team + project, capability statement, 75 images, brand framework</span></span>
+          <span class="pt-price">$2,000–$4,500</span>
+          <span class="pt-price">$2,400–$2,800</span>
+          <span class="pt-note">Core revenue package. Most clients land here. Increase as portfolio grows.</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">The Standard<span class="pt-item-sub">Two days, full suite, multi-page cap statement, 150+ images, playbook</span></span>
+          <span class="pt-price">$4,500–$9,000</span>
+          <span class="pt-price">$3,500–$4,500</span>
+          <span class="pt-note">Premium offering. Target established contractors, builders, engineering firms.</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">Annual Refresh Add-On<span class="pt-item-sub">Half-day shoot + updated assets — existing client</span></span>
+          <span class="pt-price">$600–$1,200</span>
+          <span class="pt-price">$750–$900</span>
+          <span class="pt-note">Recurring revenue. Offer after 12 months to existing clients.</span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>On Discounting</strong>
+        Never drop price — offer value instead. If a prospect pushes back on price, offer to reduce scope (fewer images, no capability statement) rather than reducing the package price. This protects your rate card and sets a professional tone.
+      </div>
+
+      <div class="checklist">
+        <div class="check-group">
+          <div class="cg-label">Pricing Setup Tasks</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s4">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Finalise your 3 package prices and document them</span>
+              <span class="check-detail">Set a specific price for each package — not a range. Your rate card should be one number. You can offer flexibility privately but your materials need one clear number.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s4">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Define your deposit structure</span>
+              <span class="check-detail">Standard in commercial photography: 50% deposit at booking, 50% on delivery. Non-refundable deposit is standard and protects your time. Document this in your contract.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s4">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Create a one-page service overview PDF</span>
+              <span class="check-detail">Your "menu" — one page, three packages, what's included, how it works, Oliver's background. Send this to every enquiry. Build it in Canva using your brand template.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s4">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Clarify your image usage / licensing policy</span>
+              <span class="check-detail">Standard: client gets unlimited commercial use of delivered images for their own business. They cannot resell or sublicense. You retain copyright and can use images in your portfolio (state this in the contract).</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s4">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Define your travel/location policy</span>
+              <span class="check-detail">Within Brisbane metro: included. Outside 50km: add a travel fee or day rate. Interstate: quote separately. Decide this now so you're not caught out on your first regional enquiry.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s4">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Build your proposal / quote template</span>
+              <span class="check-detail">One-page quote: client name, package selected, shoot date, deliverables, deposit amount, due date, acceptance signature. Use PandaDoc (free tier) or a branded PDF via Canva + Adobe Sign.<br><span class="price-tag">PandaDoc free | Adobe Acrobat ~$25/month</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 05 ─────────────── -->
+  <div class="guide-section r" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">05</div>
+      <div class="sh-text">
+        <span class="sh-title">Capability Statement Template</span>
+        <span class="sh-desc">Structure, content guide, and what to include</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s5">0</span>/4</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">A capability statement is the single most important sales document a trade business can have. <strong>Most businesses don't have one. The ones that do win more work.</strong> Use this structure for every client you produce one for.</p>
+
+      <div class="cap-template">
+        <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--orange);margin-bottom:20px">One-Page Capability Statement — Content Structure</div>
+
+        <div class="ct-section">
+          <div class="ct-name">Block 1 — Header (Top of Page)</div>
+          <div class="ct-guide">Business name, logo, tagline, ABN, contact details. Keep it clean — name and logo dominant, contact info secondary. One impactful project image as a header background (optional).</div>
+        </div>
+        <div class="ct-section">
+          <div class="ct-name">Block 2 — Company Overview (40–60 words)</div>
+          <div class="ct-guide">Who you are, how long in business, what trades/services you cover, where you operate. No fluff. Write it like you'd say it to a client at a site meeting.</div>
+          <div class="ct-example">Example: "[Business] is a Brisbane-based electrical contractor specialising in commercial fit-outs and industrial maintenance. Operating since [year], our team of [X] licensed electricians services clients across South East Queensland."</div>
+        </div>
+        <div class="ct-section">
+          <div class="ct-name">Block 3 — Core Services (3–5 dot points)</div>
+          <div class="ct-guide">Simple, scannable list of what you do. Not descriptions — just clear service names. Clients scan this for relevance. If they don't see their need in 3 seconds, they move on.</div>
+          <div class="ct-example">Commercial Electrical Installations · Industrial Maintenance · Data &amp; Communications · Testing &amp; Tagging · Emergency Callout</div>
+        </div>
+        <div class="ct-section">
+          <div class="ct-name">Block 4 — Key Projects (2–3 entries)</div>
+          <div class="ct-guide">Project name/type, client or sector (if confidential, use "Major Retail Client"), scope, value range (optional), outcome. Photo if available. This is the most credibility-building section.</div>
+          <div class="ct-example">Project: Commercial Fitout — Fortitude Valley | Scope: Full electrical installation, 3,200sqm | Delivered on time, zero defects at handover.</div>
+        </div>
+        <div class="ct-section">
+          <div class="ct-name">Block 5 — Team / Key Personnel</div>
+          <div class="ct-guide">Owner/director headshot + 2–3 sentence bio. Licence numbers if relevant. This is where Oliver's photography makes the biggest impact — a professional headshot changes the entire credibility of this section.</div>
+        </div>
+        <div class="ct-section">
+          <div class="ct-name">Block 6 — Licences &amp; Certifications</div>
+          <div class="ct-guide">QBCC licence, trade licences, safety certs, insurances. Just the logos/numbers — don't describe them. Clients know what they mean.</div>
+        </div>
+        <div class="ct-section">
+          <div class="ct-name">Block 7 — Contact / CTA</div>
+          <div class="ct-guide">Phone, email, website. One clear call to action: "Call us to discuss your project" or "Request a quote." Keep it direct.</div>
+        </div>
+      </div>
+
+      <div class="checklist" style="margin-top:28px">
+        <div class="check-group">
+          <div class="cg-label">Capability Statement Build Tasks</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s5">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Build your master capability statement Canva template</span>
+              <span class="check-detail">Create an A4 template in Canva using brand colours/fonts. Structure it as above. This becomes the locked template you swap client content into for each job.<br><span class="price-tag">Canva Pro: ~$20/month — required for brand kit locking</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s5">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Create a 2-page extended version template</span>
+              <span class="check-detail">For the Authority and Standard packages. Page 2 can include: larger project showcase, team grid, extended services, company culture/values statement.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s5">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Build a client content brief template</span>
+              <span class="check-detail">A simple Google Form or Word doc you send to clients before the shoot to collect: business overview, services list, key projects, team names/roles, licences. Saves you chasing info on shoot day.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s5">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Create your own Raw to Refined capability statement</span>
+              <span class="check-detail">Practice what you preach — build your own capability statement using this template before you produce one for a client. It's also a great portfolio piece to send as a sample.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 06 ─────────────── -->
+  <div class="guide-section r" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">06</div>
+      <div class="sh-text">
+        <span class="sh-title">Canva Setup &amp; Brand Kit</span>
+        <span class="sh-desc">Templates, brand kit, production workflow</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s6">0</span>/7</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">Canva Pro is your production tool. <strong>Set it up properly once and every deliverable takes a fraction of the time.</strong> The brand kit feature means every template automatically uses the right fonts, colours, and logos.</p>
+
+      <div class="content-2col">
+        <div class="template-card">
+          <div class="tc-icon">📐</div>
+          <div class="tc-title">Brand Kit Setup</div>
+          <div class="tc-body">Upload logos (all versions), set hex codes for all 4 brand colours, add Oswald + Manrope as brand fonts, define font size hierarchy. This locks into every template automatically.</div>
+        </div>
+        <div class="template-card">
+          <div class="tc-icon">📄</div>
+          <div class="tc-title">Capability Statement Template</div>
+          <div class="tc-body">A4 portrait. Background: near-black. Orange accent bar. Placeholder image blocks sized for project photography. Locked layout — swap content, not design.</div>
+        </div>
+        <div class="template-card">
+          <div class="tc-icon">🪪</div>
+          <div class="tc-title">Staff Bio Card Template</div>
+          <div class="tc-body">A5 landscape or social square. Headshot + name + title + 3-sentence bio + contact. Can be used in cap statements, LinkedIn headers, or printed for site offices.</div>
+        </div>
+        <div class="template-card">
+          <div class="tc-icon">📱</div>
+          <div class="tc-title">Social Post Templates (x5)</div>
+          <div class="tc-body">1080×1080 square. Project reveal, before/after, team intro, quote card, service highlight. Consistent layout — only image and text changes per post.</div>
+        </div>
+        <div class="template-card">
+          <div class="tc-icon">📧</div>
+          <div class="tc-title">Email Signature Template</div>
+          <div class="tc-body">Name, title, phone, email, website, logo. Export as PNG and add to Gmail/Outlook signature. Looks professional in every single outbound email.</div>
+        </div>
+        <div class="template-card">
+          <div class="tc-icon">📋</div>
+          <div class="tc-title">Quote / Proposal Template</div>
+          <div class="tc-body">A4 one-pager. Header with logo, package details, price, shoot date, deliverables, deposit amount, acceptance line. Professional presentation = higher acceptance rate.</div>
+        </div>
+      </div>
+
+      <div class="checklist" style="margin-top:32px">
+        <div class="check-group">
+          <div class="cg-label">Canva Build Checklist</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s6">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Subscribe to Canva Pro and set up your Brand Kit</span>
+              <span class="check-detail">Upload all logo files, set brand colours, set brand fonts. This is the single best hour you'll spend — everything after this is faster.<br><span class="price-tag">Canva Pro ~$20/month or ~$170/year</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s6">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Build capability statement master template (1-page + 2-page versions)</span>
+              <span class="check-detail">Lock the layout elements so you only swap client content. Use Canva's template sharing so you can duplicate it per client cleanly.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s6">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Build staff bio card template</span>
+              <span class="check-detail">Headshot placeholder, name/title/bio text areas, contact line. Works for 1-person or full team grid layout.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s6">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Build 5 core social post templates</span>
+              <span class="check-detail">Project feature, team intro, quote/testimonial, before/after reveal, service highlight. These become your posting toolkit — no starting from scratch.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s6">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Create email signature and install it</span>
+              <span class="check-detail">Design in Canva, export as PNG, embed in Gmail/Outlook. Test it on both desktop and mobile before using with clients.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s6">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Create a Canva team folder structure for client work</span>
+              <span class="check-detail">Create a folder per client: /Clients/[Client Name]/[Date]. Store all versions there. Don't let client files live in the root — it gets chaotic fast.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s6">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Export sample PDF from each template to proof them</span>
+              <span class="check-detail">Print test the cap statement template — check fonts render, images don't pixelate, colours are correct. Fix these issues on the template before you're under client deadline pressure.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 07 ─────────────── -->
+  <div class="guide-section r" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">07</div>
+      <div class="sh-text">
+        <span class="sh-title">Client Workflow</span>
+        <span class="sh-desc">End-to-end process from enquiry to delivery</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s7">0</span>/6</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">A repeatable process makes every job faster, every client experience more professional, and every deliverable more consistent. <strong>Build the workflow once and follow it every time.</strong></p>
+
+      <div class="workflow">
+        <div class="wf-step">
+          <div class="wf-n">01</div>
+          <div class="wf-title">Enquiry</div>
+          <div class="wf-body">Lead contacts via website/Instagram. Auto-reply sends service overview PDF + book a call link.</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-n">02</div>
+          <div class="wf-title">Discovery Call</div>
+          <div class="wf-body">30 min with Oliver. Qualify, understand business, recommend package, confirm shoot date range.</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-n">03</div>
+          <div class="wf-title">Quote &amp; Contract</div>
+          <div class="wf-body">Send branded quote within 24hr. Client signs + pays 50% deposit. Shoot is locked in.</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-n">04</div>
+          <div class="wf-title">Pre-Shoot Brief</div>
+          <div class="wf-body">Send content brief form. Collect business info, team names, project details. Confirm day/time/location.</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-n">05</div>
+          <div class="wf-title">Shoot Day</div>
+          <div class="wf-body">On-site with client. Work through shoot plan. Collect any remaining info for bios/cap statement.</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-n">06</div>
+          <div class="wf-title">Post-Production</div>
+          <div class="wf-body">Edit images, write bios + docs. Client reviews. Final invoice sent. Assets delivered via WeTransfer/Drive.</div>
+        </div>
+      </div>
+
+      <div class="checklist" style="margin-top:32px">
+        <div class="check-group">
+          <div class="cg-label">Workflow Setup Tasks</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s7">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Set up a booking/scheduling link</span>
+              <span class="check-detail">Calendly or Google Calendar Appointments (free). Set available times for discovery calls. Share the link in your email auto-reply and website. Removes the back-and-forth completely.<br><span class="price-tag">Calendly free tier | Cal.com free (open source)</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s7">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Write your enquiry auto-reply email</span>
+              <span class="check-detail">Triggers when someone submits the website contact form. Tone: direct, warm, professional. Attach the service PDF. Include the booking link. Aim for under 100 words — don't oversell in an auto-reply.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s7">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Build your pre-shoot client brief form</span>
+              <span class="check-detail">Google Form works perfectly. Collect: business name, ABN, services list, 3 key projects, team member names + roles, licences held, what they want to achieve from the shoot. Send 5–7 days before shoot date.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s7">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Create your shoot day checklist</span>
+              <span class="check-detail">What gear to pack, shot list structure (team group → individual headshots → site wide shots → detail/process shots → candid working shots), what to collect from client on the day.</span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s7">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Set up your file delivery system</span>
+              <span class="check-detail">Pixieset is the industry standard for photography delivery (client gallery, download, proofing). WeTransfer Pro or Google Drive also work. Decide your system before your first client — don't improvise it.<br><span class="price-tag">Pixieset: free–$20/month | WeTransfer Pro: ~$17/month</span></span>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s7">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Write your post-delivery follow-up email</span>
+              <span class="check-detail">Sent after final assets are delivered. Thank them, confirm everything is received, ask for a Google review (send the direct link), mention the Annual Refresh add-on for 12 months time.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 08 ─────────────── -->
+  <div class="guide-section r" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">08</div>
+      <div class="sh-text">
+        <span class="sh-title">Tools &amp; Technology Stack</span>
+        <span class="sh-desc">CRM, invoicing, scheduling, image management</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s8">0</span>/6</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">Keep the stack lean at launch. <strong>One tool for each job. No overlap. No subscriptions you don't use.</strong> The total monthly cost should be under $100 when starting out.</p>
+
+      <div class="pricing-table">
+        <div class="pt-header">
+          <span>Tool</span>
+          <span>Purpose</span>
+          <span>Cost (AUD/mo)</span>
+          <span>Priority</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">Google Workspace<span class="pt-item-sub">Gmail, Drive, Docs, Calendar</span></span>
+          <span class="pt-note">Email, storage, docs</span>
+          <span class="pt-price">~$9–$14</span>
+          <span class="pt-note">Essential</span>
+        </div>
+        <div class="pt-row pt-highlight">
+          <span class="pt-item-name">Xero<span class="pt-item-sub">Accounting, invoicing, BAS</span></span>
+          <span class="pt-note">Invoicing &amp; tax</span>
+          <span class="pt-price">~$35</span>
+          <span class="pt-note">Essential</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">Canva Pro<span class="pt-item-sub">Brand kit, templates, delivery docs</span></span>
+          <span class="pt-note">Design production</span>
+          <span class="pt-price">~$20</span>
+          <span class="pt-note">Essential</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">Lightroom (Adobe CC Photography Plan)<span class="pt-item-sub">Photo editing + cataloguing</span></span>
+          <span class="pt-note">Image post-production</span>
+          <span class="pt-price">~$16</span>
+          <span class="pt-note">Essential</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">Pixieset<span class="pt-item-sub">Client gallery &amp; delivery</span></span>
+          <span class="pt-note">Image delivery</span>
+          <span class="pt-price">Free–$20</span>
+          <span class="pt-note">Recommended</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">Calendly<span class="pt-item-sub">Booking link for discovery calls</span></span>
+          <span class="pt-note">Scheduling</span>
+          <span class="pt-price">Free</span>
+          <span class="pt-note">Recommended</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">Notion or Google Sheets<span class="pt-item-sub">Client CRM &amp; pipeline tracking</span></span>
+          <span class="pt-note">CRM / job tracking</span>
+          <span class="pt-price">Free</span>
+          <span class="pt-note">Start here</span>
+        </div>
+        <div class="pt-row">
+          <span class="pt-item-name">Instagram Business + Meta Suite<span class="pt-item-sub">Social scheduling &amp; analytics</span></span>
+          <span class="pt-note">Social media</span>
+          <span class="pt-price">Free</span>
+          <span class="pt-note">Recommended</span>
+        </div>
+      </div>
+
+      <div class="checklist" style="margin-top:28px">
+        <div class="check-group">
+          <div class="cg-label">Tech Stack Setup</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s8">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Set up Google Workspace with your domain email</span><span class="check-detail">Connect rawtorefinedbrand.com.au to Google Workspace. Set up oliver@ and a generic hello@ for the contact form.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s8">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Subscribe and configure Xero with your ABN and bank feed</span><span class="check-detail">Connect your business bank account. Set up invoice template with logo and branding. Create your first invoice template with correct payment terms.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s8">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Set up Adobe Lightroom with a client folder structure</span><span class="check-detail">Catalogue structure: Year → Client Name → Shoot Date → (RAW | Selects | Finals | Delivered). Consistent structure from shoot one means nothing gets lost.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s8">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Create a simple client CRM in Notion or Google Sheets</span><span class="check-detail">Columns: Client Name | Business | Package | Shoot Date | Invoice Sent | Deposit Received | Delivered | Follow-up Due | Review Received. Track every client through the pipeline here.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s8">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Set up Pixieset account and create a sample client gallery</span><span class="check-detail">Upload 10–15 sample images to test the delivery experience. Send the link to yourself. This is what your client will see — make sure it looks right before you send it live.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s8">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Set up Instagram Business account and connect to Meta Suite</span><span class="check-detail">Use your business email. Complete the profile fully: bio, link in bio (to your website), profile photo (your logo or a clean headshot of Oliver). Post your first image before launch.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 09 ─────────────── -->
+  <div class="guide-section r" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="sh-num">09</div>
+      <div class="sh-text">
+        <span class="sh-title">Launch Checklist</span>
+        <span class="sh-desc">Final checks before going live</span>
+      </div>
+      <div class="sh-meta">
+        <div class="sh-count"><span class="done" data-section="s9">0</span>/10</div>
+        <div class="sh-arrow">▾</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">This is the final gate before you tell the world you're open. <strong>Don't launch until every item below is ticked.</strong> A patchy launch is harder to recover from than a delayed one.</p>
+
+      <div class="checklist">
+        <div class="check-group">
+          <div class="cg-label">Pre-Launch Final Gate</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Website is live, loads fast, and looks correct on mobile</span><span class="check-detail">Test on iPhone and Android. Check all links work. Test the contact form — make sure submissions actually reach your inbox.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">ABN is active and business name is registered</span><span class="check-detail">Confirm your ABN lookup at abr.gov.au shows "Active." Business name registration confirmation email saved.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Insurance certificates of currency in hand</span><span class="check-detail">Public liability and professional indemnity active. Save certificates to Google Drive. You'll need to email these to commercial clients.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Service contract / booking terms document drafted</span><span class="check-detail">You need this before you take a deposit. Even a simple 1-page document with your key terms protects you.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Service overview PDF ready to send to enquiries</span><span class="check-detail">One-pager: 3 packages, what's included, prices, how to book, Oliver's background. This goes out to every lead.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">3 Canva templates built and proofed</span><span class="check-detail">Cap statement, bio card, and at least one social post template. Tested as PDF exports.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Email auto-reply configured and tested</span><span class="check-detail">Submit your own contact form and confirm the auto-reply arrives, service PDF is attached, and booking link works.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Instagram profile complete with first 3 posts live</span><span class="check-detail">Bio, link, profile photo. First 3 posts could be: brand intro, "about Oliver," and a sample project or your own business shoot. Don't launch to a blank grid.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content"><span class="check-main">Google Business Profile live with correct details</span><span class="check-detail">Business name, category (Photography), service area (Brisbane + SE QLD), website link, phone, and a brief description matching your brand tone.</span></div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" data-section="s9">
+            <div class="check-box"><span class="check-tick">✓</span></div>
+            <div class="check-content">
+              <span class="check-main">Line up your first 2–3 clients — even at a reduced portfolio rate</span>
+              <span class="check-detail">Reach out to trade business owners in your network. Offer The Impression package at 50% for the first 3 jobs in exchange for testimonials, a Google review, and permission to use images in your portfolio. <strong>This is the most important launch task.</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box" style="margin-top:36px">
+        <strong>After Launch — First 90 Days</strong>
+        Don't wait for leads to come in. In the first 90 days: personally reach out to 5 trade businesses per week on LinkedIn or Instagram. Offer a free 15-minute "brand audit" call — look at their current materials and tell them honestly what's weak. That conversation closes itself. The goal in the first 90 days is 3 paid jobs and 3 real testimonials. Everything else is built on that foundation.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end page-body -->
+
+<script>
+// ── Toggle sections ──────────────────────────────────────
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// ── Toggle check items ───────────────────────────────────
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  const section = item.dataset.section;
+  updateCount(section);
+  updateProgress();
+  saveState();
+}
+
+function updateCount(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (!section) return;
+  const total = section.querySelectorAll('.check-item').length;
+  const done = section.querySelectorAll('.check-item.checked').length;
+  const counter = document.querySelector(`.sh-count .done[data-section="${sectionId}"]`);
+  if (counter) counter.textContent = done;
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.check-item').length;
+  const done = document.querySelectorAll('.check-item.checked').length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+// ── Persist to localStorage ───────────────────────────────
+function saveState() {
+  const checked = [];
+  document.querySelectorAll('.check-item.checked').forEach((el, i) => {
+    const allItems = document.querySelectorAll('.check-item');
+    allItems.forEach((item, idx) => { if (item === el) checked.push(idx); });
+  });
+  try { localStorage.setItem('r2r_guide', JSON.stringify(checked)); } catch(e) {}
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('r2r_guide') || '[]');
+    const allItems = document.querySelectorAll('.check-item');
+    saved.forEach(idx => {
+      if (allItems[idx]) allItems[idx].classList.add('checked');
+    });
+  } catch(e) {}
+  document.querySelectorAll('[data-section]').forEach(el => {
+    const s = el.dataset.section;
+    if (s) updateCount(s);
+  });
+  updateProgress();
+}
+
+// ── Scroll reveal ─────────────────────────────────────────
+const reveals = document.querySelectorAll('.r');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+reveals.forEach(el => io.observe(el));
+
+// ── Init ──────────────────────────────────────────────────
+loadState();
+</script>
+</body>
+</html>
